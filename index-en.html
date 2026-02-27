@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Republican Legion — For the Great Nation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Oswald:wght@300;400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════════════════ */
+:root {
+  --bleu:      #002395;
+  --bleu-dark: #001570;
+  --blanc:     #FFFFFF;
+  --or:        #C9A84C;
+  --or-light:  #e8c97a;
+  --or-dark:   #9a7a2e;
+  --rouge:     #8B0000;
+  --rouge-v:   #b30000;
+  --noir:      #0a0a0a;
+  --gris:      #f5f4f0;
+  --gris-mid:  #d8d5cc;
+
+  --ff-title: 'Playfair Display', Georgia, serif;
+  --ff-label: 'Oswald', sans-serif;
+  --ff-body:  'EB Garamond', Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--gris);
+  color: var(--noir);
+  overflow-x: hidden;
+}
+
+::selection { background: var(--or); color: var(--bleu); }
+
+/* ═══════════════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ═══════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════ */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 70px;
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+#nav.scrolled {
+  background: rgba(0, 17, 80, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--blanc);
+}
+.nav-logo-eagle {
+  color: var(--or);
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.nav-logo-text {
+  font-family: var(--ff-label);
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--blanc);
+  line-height: 1.2;
+}
+.nav-logo-text span {
+  display: block;
+  font-size: 9px;
+  color: var(--or);
+  letter-spacing: 0.4em;
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--ff-label);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--or); }
+.nav-cta {
+  font-family: var(--ff-label);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  background: var(--or);
+  color: var(--bleu);
+  font-weight: 700;
+  padding: 10px 22px;
+  text-decoration: none;
+  border: 2px solid var(--or);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: transparent; color: var(--or); }
+.nav-lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--ff-label);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.nav-lang a {
+  padding: 5px 8px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-lang a:hover { color: var(--or); }
+.nav-lang a.active {
+  color: var(--or);
+  border-color: rgba(201,168,76,0.45);
+}
+.nav-lang span { color: rgba(255,255,255,0.2); }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  background: var(--bleu);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 40px 80px;
+}
+
+/* diagonal gold hatching */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(201,168,76,0.035) 60px,
+      rgba(201,168,76,0.035) 61px
+    );
+  pointer-events: none;
+}
+
+/* radial glow behind eagle */
+#hero::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulse-bg 4s ease-in-out infinite alternate;
+}
+@keyframes pulse-bg {
+  from { opacity: 0.6; transform: translate(-50%, -52%) scale(0.95); }
+  to   { opacity: 1;   transform: translate(-50%, -52%) scale(1.05); }
+}
+
+/* corner brackets */
+.hero-corner {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--or);
+  opacity: 0.35;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+}
+.hero-corner.tl { top: 28px; left: 28px; border-right: none; border-bottom: none; }
+.hero-corner.tr { top: 28px; right: 28px; border-left: none; border-bottom: none; }
+.hero-corner.bl { bottom: 28px; left: 28px; border-right: none; border-top: none; }
+.hero-corner.br { bottom: 28px; right: 28px; border-left: none; border-top: none; }
+
+/* horizontal rule lines */
+.hero-rule-top, .hero-rule-bottom {
+  position: absolute;
+  left: 28px; right: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3) 20%, rgba(201,168,76,0.3) 80%, transparent);
+  pointer-events: none;
+}
+.hero-rule-top { top: 110px; }
+.hero-rule-bottom { bottom: 28px; }
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 960px;
+}
+
+.hero-eagle {
+  color: var(--or);
+  width: 170px;
+  height: 170px;
+  margin-bottom: 28px;
+  animation: eagle-glow 3.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 30px rgba(201,168,76,0.5));
+}
+@keyframes eagle-glow {
+  from { filter: drop-shadow(0 0 18px rgba(201,168,76,0.35)); }
+  to   { filter: drop-shadow(0 0 55px rgba(201,168,76,0.85)); }
+}
+
+.hero-eyebrow {
+  font-family: var(--ff-label);
+  font-size: 11px;
+  letter-spacing: 0.55em;
+  color: var(--or);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadein 1s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: var(--ff-title);
+  font-size: clamp(52px, 9vw, 108px);
+  font-weight: 900;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  opacity: 0;
+  animation: fadein-up 1s 0.5s var(--ease-out-expo) forwards;
+}
+.hero-title .gold { color: var(--or); }
+
+.hero-divider {
+  width: 240px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--or), transparent);
+  margin: 28px auto;
+  opacity: 0;
+  animation: fadein 1s 0.9s forwards;
+}
+
+.hero-sub {
+  font-family: var(--ff-title);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-style: italic;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+  max-width: 680px;
+  opacity: 0;
+  animation: fadein-up 1s 1.1s var(--ease-out-expo) forwards;
+}
+
+.hero-devise {
+  display: flex;
+  gap: 0;
+  margin-top: 44px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadein 1s 1.4s forwards;
+}
+.devise-pill {
+  font-family: var(--ff-label);
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  cursor: default;
+  line-height: 1;
+}
+.devise-pill.highlight {
+  background: var(--or);
+  color: var(--bleu);
+  font-weight: 700;
+  padding: 7px 18px;
+  line-height: 1;
+}
+.devise-pill.highlight:hover { background: var(--or-light); border-color: var(--or-light); }
+.devise-sep {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  color: rgba(201,168,76,0.4);
+  font-size: 18px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadein-up 1s 1.7s var(--ease-out-expo) forwards;
+}
+.btn-primary {
+  font-family: var(--ff-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: var(--or);
+  color: var(--bleu);
+  border: 2px solid var(--or);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: transparent; color: var(--or); transform: translateY(-2px); }
+.btn-ghost {
+  font-family: var(--ff-label);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.3);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--or); color: var(--or); }
+
+.hero-scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 44px;
+  opacity: 0;
+  animation: fadein 1s 2.4s forwards;
+  pointer-events: none;
+}
+.hero-scroll-hint span {
+  font-family: var(--ff-label);
+  font-size: 9px;
+  letter-spacing: 0.45em;
+  color: rgba(201,168,76,0.5);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(1.3); opacity: 1; }
+}
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadein-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════
+   BANNER TICKER
+═══════════════════════════════════════════════════ */
+.ticker-wrap {
+  background: var(--or);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+.ticker-track {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+.ticker-track span {
+  font-family: var(--ff-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--bleu);
+  padding: 0 32px;
+}
+.ticker-track span.sep { color: rgba(0,35,149,0.4); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════════════════
+   SECTION FRAMEWORK
+═══════════════════════════════════════════════════ */
+.section-wrap {
+  padding: 110px 40px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.section-label {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  color: var(--or-dark);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--ff-title);
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--bleu);
+}
+.section-title.white { color: var(--blanc); }
+.section-lead {
+  font-family: var(--ff-body);
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.7;
+  color: #444;
+  max-width: 680px;
+  margin-top: 20px;
+}
+.section-lead.white { color: rgba(255,255,255,0.8); }
+.gold-rule {
+  width: 80px;
+  height: 3px;
+  background: var(--or);
+  margin: 24px 0;
+}
+.section-divider-line {
+  height: 4px;
+  background: var(--bleu);
+}
+
+/* ═══════════════════════════════════════════════════
+   MANIFESTO BLOCK
+═══════════════════════════════════════════════════ */
+#manifesto {
+  background: var(--bleu);
+  position: relative;
+  overflow: hidden;
+}
+#manifesto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 80px,
+      rgba(201,168,76,0.025) 80px,
+      rgba(201,168,76,0.025) 81px
+    );
+  pointer-events: none;
+}
+.manifesto-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 110px 40px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.manifesto-quote {
+  font-family: var(--ff-title);
+  font-size: clamp(22px, 3vw, 38px);
+  font-style: italic;
+  color: var(--blanc);
+  line-height: 1.45;
+  border-left: 3px solid var(--or);
+  padding-left: 32px;
+}
+.manifesto-quote em {
+  color: var(--or);
+  font-style: normal;
+  font-weight: 700;
+}
+.manifesto-quote cite {
+  display: block;
+  font-family: var(--ff-label);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.4em;
+  color: rgba(201,168,76,0.6);
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+.manifesto-body p {
+  font-family: var(--ff-body);
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 18px;
+}
+.manifesto-body p strong {
+  color: var(--blanc);
+  font-weight: 600;
+}
+.manifesto-body p.manifesto-accent {
+  font-family: var(--ff-title);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--or);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════
+   STATS ROW
+═══════════════════════════════════════════════════ */
+#stats {
+  background: var(--noir);
+  padding: 70px 40px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.stat-card {
+  background: #111;
+  padding: 48px 32px;
+  text-align: center;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.stat-card:hover { border-top-color: var(--or); }
+.stat-number {
+  font-family: var(--ff-title);
+  font-size: clamp(42px, 5vw, 66px);
+  font-weight: 900;
+  color: var(--or);
+  line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-family: var(--ff-label);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  margin-top: 12px;
+  display: block;
+}
+.stat-sub {
+  font-family: var(--ff-body);
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 8px;
+  display: block;
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════
+   PILLARS
+═══════════════════════════════════════════════════ */
+#pillars {
+  background: var(--gris);
+}
+.pillars-header {
+  padding: 110px 40px 60px;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.pillars-grid {
+  padding: 0 40px 110px;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.pillar-card {
+  background: var(--blanc);
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--or);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.pillar-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,35,149,0.12); }
+.pillar-card:hover::before { transform: scaleX(1); }
+.pillar-number {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--gris-mid);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: block;
+}
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--bleu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--or);
+  font-size: 18px;
+}
+.pillar-title {
+  font-family: var(--ff-title);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bleu);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.pillar-subtitle {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--or-dark);
+  margin-bottom: 16px;
+  display: block;
+}
+.pillar-desc {
+  font-family: var(--ff-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: #555;
+}
+.pillar-card.featured {
+  background: var(--bleu);
+  grid-column: span 1;
+}
+.pillar-card.featured .pillar-number { color: rgba(201,168,76,0.4); }
+.pillar-card.featured .pillar-title { color: var(--blanc); }
+.pillar-card.featured .pillar-subtitle { color: var(--or); }
+.pillar-card.featured .pillar-desc { color: rgba(255,255,255,0.7); }
+.pillar-card.featured::before { background: var(--or); }
+
+/* ═══════════════════════════════════════════════════
+   PRINCIPLES SECTION
+═══════════════════════════════════════════════════ */
+#principles {
+  background: var(--blanc);
+  padding: 110px 40px;
+}
+.principles-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  margin-top: 64px;
+}
+.principle-item {
+  padding: 48px 44px;
+  background: var(--gris);
+  border-left: 4px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: default;
+}
+.principle-item:hover { border-left-color: var(--bleu); background: #eeece7; }
+.principle-num {
+  font-family: var(--ff-title);
+  font-size: 64px;
+  font-weight: 900;
+  color: rgba(0,35,149,0.08);
+  line-height: 1;
+  margin-bottom: -10px;
+}
+.principle-title {
+  font-family: var(--ff-title);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--bleu);
+  margin-bottom: 14px;
+}
+.principle-text {
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* ═══════════════════════════════════════════════════
+   CTA / JOIN SECTION
+═══════════════════════════════════════════════════ */
+#join {
+  background: var(--rouge);
+  position: relative;
+  overflow: hidden;
+}
+#join::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 50px,
+      rgba(0,0,0,0.06) 50px,
+      rgba(0,0,0,0.06) 51px
+    );
+  pointer-events: none;
+}
+#join::after {
+  content: '';
+  position: absolute;
+  right: -200px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+.join-inner {
+  position: relative;
+  z-index: 1;
+  padding: 120px 40px;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.join-text .section-label { color: rgba(255,255,255,0.5); }
+.join-text .section-title { color: var(--blanc); }
+.join-lead {
+  font-family: var(--ff-body);
+  font-size: 20px;
+  font-style: italic;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin-top: 20px;
+}
+.join-salute {
+  font-family: var(--ff-label);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.join-salute::before { content: ''; display: block; width: 40px; height: 1px; background: rgba(255,255,255,0.3); }
+.join-form-panel {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 48px 40px;
+}
+.join-form-title {
+  font-family: var(--ff-label);
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.form-field label {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+}
+.form-field input, .form-field select {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--blanc);
+  font-family: var(--ff-body);
+  font-size: 15px;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-field input::placeholder { color: rgba(255,255,255,0.25); }
+.form-field input:focus, .form-field select:focus { border-color: var(--or); }
+.form-field select option { background: var(--rouge); color: var(--blanc); }
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--or);
+  color: var(--bleu);
+  border: none;
+  font-family: var(--ff-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+.form-submit:hover { background: var(--or-light); transform: translateY(-2px); }
+.form-disclaimer {
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(255,255,255,0.25);
+  margin-top: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════
+   CALLOUT BAND
+═══════════════════════════════════════════════════ */
+#callout {
+  background: var(--bleu-dark);
+  padding: 80px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#callout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(201,168,76,0.03) 60px,rgba(201,168,76,0.03) 61px);
+  pointer-events: none;
+}
+.callout-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.callout-eagle {
+  color: rgba(201,168,76,0.12);
+  width: 200px;
+  height: 200px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.callout-title {
+  font-family: var(--ff-title);
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 900;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+.callout-title .or { color: var(--or); }
+.callout-response {
+  font-family: var(--ff-label);
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  color: rgba(201,168,76,0.6);
+  text-transform: uppercase;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+footer {
+  background: var(--noir);
+  padding: 64px 40px 36px;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand {}
+.footer-brand-name {
+  font-family: var(--ff-title);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--blanc);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.footer-brand-name span { color: var(--or); }
+.footer-brand-devise {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: rgba(201,168,76,0.45);
+  text-transform: uppercase;
+  margin-top: 10px;
+  display: block;
+}
+.footer-nav {
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.footer-nav-col {}
+.footer-nav-heading {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-nav-col a {
+  font-family: var(--ff-body);
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-nav-col a:hover { color: var(--or); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+}
+.footer-devise-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.footer-devise-row span {
+  font-family: var(--ff-label);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+.footer-devise-row span.gold-w { color: rgba(201,168,76,0.5); }
+.footer-devise-row span.sep { color: rgba(201,168,76,0.2); }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (max-width: 860px) {
+  #nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-lang { display: flex; }
+  .manifesto-inner { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .pillar-wide { grid-column: span 1 !important; }
+  .pillar-wide-grid { grid-template-columns: 1fr !important; }
+  .pillar-wide-grid > div:last-child { display: none; }
+  .pillars-header { padding: 80px 24px 40px; }
+  .principles-grid { grid-template-columns: 1fr; }
+  .join-inner { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .section-wrap { padding: 80px 24px; }
+  .footer-top { flex-direction: column; gap: 40px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 540px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .hero-devise { flex-direction: column; gap: 4px; align-items: stretch; }
+  .devise-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     INLINE SVG DEFS (eagle + shield symbols)
+══════════════════════════════════════════ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+  <defs>
+    <symbol id="icon-eagle" viewBox="0 0 1000 1000" fill="currentColor">
+      <circle cx="500" cy="500" r="488" fill="none" stroke="currentColor" stroke-width="10"/>
+      <circle cx="500" cy="500" r="460" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <polygon points="500,22  516,38  500,54  484,38"/>
+      <polygon points="500,946 516,962 500,978 484,962"/>
+      <polygon points="22,500  38,484  54,500  38,516"/>
+      <polygon points="946,500 962,484 978,500 962,516"/>
+      <g transform="translate(80, 90) scale(0.83)">
+        <path d="M636.8047485,705.1882935c21.7084961,8.8610229,49.9284668,5.3508911,71.567688-2.1073608c-5.0111084-1.9232178-10.18573-1.3490601-15.3706665-2.0985107c-5.0625-0.7317505-10.1210327-2.2665405-14.9691162-3.8743286c-8.5701294-2.8417969-16.8192139-6.6540527-24.5085449-11.3894653c-15.9067383-9.7959595-28.7068481-23.3010864-39.3547974-38.5253296c-5.7459717-8.2154541-13.9814453-9.4547119-22.4912109-14.3109741c-7.8720703-4.4924316-15.0321045-10.1521606-21.4295654-16.5600586c-13.6410522-13.6629639-23.5096436-30.3118286-32.7834473-47.0900879c-8.5873413,18.0783081-20.9540405,31.1755371-36.6222839,40.8187866c-15.5431519-10.5782471-29.2421265-22.5712891-36.9151306-41.1074219c-17.6274109,32.4638672-37.4230347,60.7866211-72.3015442,71.5871582c-25.0015259,35.9949341-55.6991882,60.1837158-100.2625732,62.5544434c20.8461304,8.4200439,50.0118408,10.4976196,71.2714539,2.6132202c22.7702637-8.4447021,37.930542-29.0360107,52.5413818-47.3147583c-10.7172546,21.8373413-28.1641235,36.4580078-46.42276,51.7719727c-18.3879395,15.4224243-36.2089539,31.7617188-49.7335205,51.7530518C306.9100952,779.80896,298.6672974,800.1939087,296.293396,821.75c-2.3768616,21.5841675-0.7593384,47.8829346,12.7677002,65.8049927c-4.7730713-30.6764526,7.7056885-54.4353027,25.5773926-78.15979c9.1752625-12.1800537,18.3312683-24.380249,27.0571899-36.8887329c4.6977539-6.7341309,9.277832-13.5522461,13.663147-20.4945068c1.8986511-3.0057983,6.4298706-14.4143066,10.5411682-14.5262451c-13.2499695,29.392334-28.8762512,58.8916626-30.2542114,91.7918091c-0.6098328,14.5610962,1.6835632,29.1444092,7.2575989,42.6407471c5.3117065,12.8612061,14.2617493,29.4692383,26.7983398,36.4133911c-4.3180237-16.3000488-9.9001465-32.5835571-9.278717-49.6845703c0.5952148-16.3811035,7.5680847-32.3853149,11.318634-48.2634277c7.5568848-31.9935913,11.4089966-66.6300659,28.6973572-95.2608643c-1.1506958,10.1160889-6.6608887,20.6088257-9.0359497,30.6120605c-2.4046631,10.128418-4.0902405,20.4053345-5.1272278,30.7620239c-2.1785583,21.7565918-2.8129578,43.6610718-3.5206909,65.50354c-0.705658,21.7780762-3.1218567,44.0470581,0.1563416,65.7044678c2.758667,18.2254028,9.020752,40.210022,24.2019348,52.0825195c-12.32901-26.0513306-4.9572449-53.5718384,2.1046143-79.9301147c3.4709778-12.9550781,7.3664551-25.8137207,12.1945496-38.3336792c2.1464539-5.56604,7.4641418-26.744751,15.0611267-27.1530151c-13.5653076,29.9456177-13.0270386,67.703125-4.7850647,99.0775146c4.0947266,15.5872192,10.5433655,30.5045776,18.8492432,44.305481c4.3267212,7.18927,9.1530762,14.0718994,14.363739,20.6466675c3.0481873,3.8461914,11.2340698,17.3570557,16.6657715,16.4660034c47.1332397-45.0881348,67.3433228-118.4584961,44.9175415-180.4480591c4.2450562,2.9415894,6.1994629,9.8670044,8.201355,14.3679199c2.5692749,5.7765503,4.9146118,11.6506958,7.0864868,17.5874023c4.3372192,11.8552246,7.9440308,23.9615479,11.1678467,36.1626587c3.4113159,12.9104614,7.2158203,26.1335449,8.1130371,39.5124512c0.9011841,13.4371338-2.4737549,25.0234985-7.0670776,37.484314c7.2463379-2.2758179,13.3637695-16.0883179,16.3582764-22.4713135c3.805603-8.1119385,6.3084106-16.7945557,7.7971802-25.618042c3.46698-20.5469971,1.7984619-42.0062866,0.9396973-62.7128296c-0.9472046-22.8382568-1.6815796-45.8128662-3.8347778-68.5740356c-2.0481567-21.6513062-7.5541992-41.8979492-13.4658813-62.7337036c16.4421997,28.8144531,19.953125,62.611084,27.5706787,94.3652344c3.8490601,16.0453491,11.4443359,32.0787354,11.2654419,48.767395c-0.1744995,16.2732544-5.0393066,32.1938477-9.4003296,47.7232056c24.1126709-15.06604,34.8138428-50.5778809,34.1318359-77.3782349c-0.4384155-17.2282104-4.7946777-33.8928833-11.0999756-49.8530273c-2.9623413-7.498291-6.3139648-14.8346558-9.6838379-22.1560669c-2.7404175-5.9537964-8.9171143-14.444397-8.6890869-21.2409058c8.9202271,11.4473877,15.7480469,24.8405151,23.9945679,36.838562c8.5231934,12.4007568,17.4689941,24.5055542,26.6851196,36.3989868c18.3504028,23.6810913,28.5834351,46.2067871,24.7822266,76.6009521c8.4539185-5.737854,11.3430176-24.1552124,12.8822021-33.4769287c2.0472412-12.3986816,1.8308716-25.0535889-0.2570801-37.4311523c-3.8199463-22.6462402-13.3820801-43.8721924-27.3469238-62.0423584c-13.6317139-17.7368774-30.4241943-32.9846191-47.7189941-47.0606689c-17.8157959-14.500061-34.4203491-29.4923706-44.4046631-50.6311035C598.7859497,675.4638062,614.3858032,696.0372925,636.8047485,705.1882935zM460.2191467,588.5774536c3.4649963,24.5662231,25.3904419,32.9828491,40.6391602,47.5366821c14.2817688-15.0092163,36.7295837-23.6246948,38.2895203-50.444458c13.3786011,34.414978-31.3059998,50.055603-38.6120605,79.1756592c-3.4494019-16.6289062-15.2884827-25.2367554-26.9359436-36.0958252C462.2774658,618.1933594,458.5553894,603.6711426,460.2191467,588.5774536zM450.2828674,621.3867188c0.984314,16.0334473,2.724823,29.239563,14.4532776,41.2526245c11.6031799,11.8848267,25.4024048,20.789856,35.8588562,33.9284058c10.0131226-13.4680786,24.0914612-22.831665,35.6750793-34.7724609c11.0011597-11.3404541,14.0474854-25.7501831,13.2329102-41.1623535c9.9885864,19.1455078,2.9609985,43.222168-12.1466064,57.2105103c-17.7091064,16.3967896-32.8407288,31.6326904-36.3739319,56.7164917c-3.4479065-2.3034058-3.5776978-10.3786011-4.7648926-14.09198c-1.715271-5.3652954-3.9907532-10.567749-6.9015198-15.3952026c-6.3399048-10.5145874-15.8614197-18.0669556-24.7016296-26.3637085C449.0939331,664.1427612,440.3780518,641.9684448,450.2828674,621.3867188zM558.0661011,792.397583c-7.1091919,16.03302-19.2404175,28.1912231-29.8338013,41.8695068c-11.6164551,14.9991455-22.147583,30.0466309-27.6060791,48.4545898c-8.8074951-27.6308594-27.1022339-47.5098267-43.8919067-68.3690186c0.012207,0.0001221,0.0241394-0.0026855,0.0363464-0.0024414c-13.7119141-18.2026367-21.2868347-35.5807495-21.282196-58.6680908c0.0046692-22.7067871,6.4564209-44.8214722,17.5433655-64.5606079c-11.8526611,54.9478149,1.7086487,100.7724609,47.8846436,134.8574829c33.1999207-31.1856079,60.1679382-53.5310059,46.5436707-136.1621094C564.390625,720.6448975,572.8262329,759.1100464,558.0661011,792.397583z"/>
+        <path d="M427.8885803,294.0043945c-4.3815002,2.8934937-9.7430725,4.2877197-13.506958,9.2193909c16.7329712-0.9205933,38.6438293,0.5971985,45.1151733,19.2185669c6.7043762,19.2919006-5.3944397,41.3558655-13.5803223,58.1979675c-10.3648376,21.3253174-22.4259033,42.7118225-27.8726196,65.9642944c-5.2518921,22.4207458-4.4523621,45.7400208-0.3983765,68.2826538c4.5704346-22.2850647,6.3921814-45.1070251,16.3634644-65.8899231c-4.7705994,34.3130188-4.414032,68.8622742-6.8315735,103.3420105c-0.987793,14.0879517-3.6755981,28.0860596-8.9649658,41.2202148c-2.6256714,6.5197754-5.8601379,12.8074341-9.6965637,18.6984863c-1.5066528,2.3137817-10.7236328,13.2813721-9.2577209,14.1142578c20.1521606-7.02948,35.0688782-27.4919434,45.1490479-45.2786865c5.2395935-9.2452393,12.3044128-19.8655396,10.8830566-30.9454956c-1.6469116-12.8380737-6.9992065-24.8048096-7.9980164-37.937439c10.7146912,21.5913086,20.6716309,43.498291,34.1754456,64.588562c6.6020508-9.7810669,12.6400757-18.7263794,18.9005737-28.0014648c6.3899536,9.3779907,11.6674194,19.0059814,19.2005615,27.5764771c14.1099243-21.0233154,23.776123-43.4584961,34.244751-65.5283508c-1.1605225,13.2252502-4.8244019,25.9705505-7.8404541,38.8447571c-2.5165405,10.7418823,5.3978271,22.0675049,10.5878906,31.3322754c9.1489868,16.331543,26.0888672,41.9345093,46.3320923,45.1403198c-18.6663818-21.7603149-27.3037109-47.7415161-29.1282959-76.043396c-2.1625977-33.5459595-3.192627-66.8305969-7.2418213-100.2412109c10.270874,20.5706482,12.789856,42.9988708,16.6187134,65.1260376c4.2349243-21.322937,4.7494507-44.5771179-0.1487427-65.8457031c-4.5736084-19.8593445-15.3615723-37.0853271-24.0965576-55.2452087c-8.7509155-18.1931152-15.8933716-37.3279419-18.694519-57.4092407c-2.5160522-18.0367737-3.956604-35.6291809-17.3029785-49.4753723c10.1486206-2.0476074,18.7985229,16.7578735,21.394043,24.0062561c4.5886841,12.8144226,6.2554932,26.4500122,9.3078613,39.6585999c6.4625244,27.9657898,22.0836182,51.7973022,34.4839478,77.2991943c37.9866943-22.8828735,73.6221313-61.6311951,84.6582031-105.4781799c4.6618042-18.521698,0.8933716-38.074585,6.5250854-56.1784973c4.7780151-15.3592377,16.1138916-27.1429749,31.2427979-32.5792389c20.3951416-7.3286133,43.5880737-7.9981842,64.6482544-13.3725433c21.036377-5.3683014,41.5496826-12.7748413,61.0817261-22.2628479c37.0458984-17.9957733,74.4813843-43.510437,96.9991455-78.7392273c20.2993774-31.7582397,34.2697754-80.8273315,10.5822754-114.2910614c-1.578064,4.1887436,0.989502,11.8779106,1.2261963,16.5658607c0.2744751,5.4373436,0.0949097,10.8647289-0.7017822,16.2525311c-1.7579346,11.8896103-6.8365479,22.4633255-13.0592651,32.6333427c-11.4200439,18.6640091-26.0386353,35.2629013-42.6621704,49.4445801c-29.8585815,25.4727631-65.4628296,45.0650635-101.0542603,61.2469788c-18.8707275,8.5797119-38.2182007,16.0975189-57.8510742,22.7420502c-16.4089966,5.5534363-33.3017578,9.4209595-46.9915771,20.6410065c-11.3221436,9.2795715-19.284668,21.9818878-23.2012329,36.0503845c-4.5564575,16.3671265-2.1774292,33.4824829-6.9119873,49.8752441c-10.2797241,35.5917358-37.8952026,60.9528198-73.3395386,70.2300415c-9.149292-20.5507202-14.5664062-41.802124-20.4641724-63.4182129c-4.8289795-17.6987-10.6431274-36.0827332-24.3592529-49.026947c-28.6356506-27.0237427-73.4424744-26.4768982-106.1114197-7.999939c4.8877563,0.2995605,11.5804138,1.0523682,15.0154724,5.1148071c2.4961853,2.952179,3.9010315,9.2540894-1.5894775,9.8083191c-0.7905579-2.3037109,0.3515625-4.7494507-1.1441345-6.7478638c-28.2237854-21.3177795-62.8418579,22.3200378-40.4230042,46.956604C402.8703918,294.4657593,414.5890808,285.2402954,427.8885803,294.0043945z"/>
+        <path d="M86.8936615,145.0104523c24.275856,25.5084534,54.484787,42.5086212,85.98703,57.1661072c33.2630005,15.4767609,68.669281,23.6702728,104.8759918,28.7201843c21.9884338,3.0666962,38.3016968,17.1434937,43.5386353,37.4794464c2.6800842,10.4072571,2.4833374,21.1228943,2.7200928,31.7414856c0.255249,11.4441833,1.9802246,22.5355225,6.3364258,33.1232605c15.9083252,38.6645813,41.9178772,68.9451904,76.6888123,91.8591003c1.7181702,1.1322632,3.4138489,2.980957,6.2094421,2.418457c5.12677-14.4224854,12.3553162-27.9657288,18.7685852-42.2307129c-3.9949951-1.2445374-7.3993225-2.4257507-10.8685608-3.3676758c-47.5671387-12.9140015-77.8887634-51.7290039-77.7216492-101.8542786c0.0709534-21.2695618-8.8649902-38.4125671-24.0908813-52.709671c-10.5070801-9.8659821-23.1816711-15.6061096-36.8371887-19.4301605c-50.9787903-14.2760315-97.9281769-37.2543335-142.2189484-65.9189148c-30.0553284-19.4515686-55.5256805-43.4713516-73.89254-74.5935516C56.8205795,51.2004166,53.2241478,33.9119682,55.191021,15.2846346c0.3236198-3.0647802,2.0865288-6.0946255,0.9651375-9.8057365c-8.9721184,11.7027407-13.5396652,29.3051071-12.4510536,46.0154343C46.0980797,88.2269669,61.9703941,118.8218307,86.8936615,145.0104523z"/>
+        <path d="M390.2420044,485.5083313c20.5445251,3.9685059,17.3309326-25.9047546,18.5325012-38.4150391c-41.1542358-27.519043-78.0146484-71.5018921-96.4230957-117.5645447c-4.6074524-11.5288086-8.106781-23.4862061-10.4229431-35.6836853c-2.2298279-11.742981-1.9856873-23.9602966-8.4237061-34.4485474c-9.6619263-15.740448-39.8566437-30.739151-54.0260468-11.879303c7.0821686,8.700592,16.9612579,13.0617676,25.8139801,19.6560364c-10.9907074,1.9769897-30.2904968,5.0667419-27.527359,20.6727905c2.5788574,14.5653687,22.3079071,15.700531,33.7203827,17.8021545c-12.0111694,4.3504944-31.4476471,11.5212708-23.9720612,28.2757568c6.983429,15.6513367,28.5839386,11.4775391,41.9769745,10.1378174c-11.4987793,7.3792419-29.0941772,17.9651489-19.8952026,34.1912842c8.7249451,15.3899536,29.3430481,7.6147461,42.5410767,5.0058594c-10.3584595,11.3699951-21.7465515,25.3589783-8.0541077,39.3129883c11.8194885,12.0452576,26.1923523,2.3420105,37.9539185-4.4010925c-6.1777649,11.8969116-15.8630981,28.7105408-3.3111267,40.2725525c13.5018311,12.4370422,28.8327026-3.6419983,38.7243958-12.4230957C373.7631226,459.5050049,371.6015625,481.9076843,390.2420044,485.5083313z"/>
+        <path d="M761.9813232,286.8033752c1.3140259-15.1804199-16.3184204-17.3471069-27.0671997-20.0560608c8.9498901-6.2573547,18.3198853-10.9787445,24.6959839-19.3756561c-5.0776367-9.4784546-20.3882446-8.7813416-29.1712036-6.2489624c-9.5548706,2.7549286-17.8731079,9.0818939-23.272522,17.4089203c-6.7650146,10.4331665-6.7949219,22.5957031-8.8369751,34.4764404c-2.1271362,12.3763428-5.9345093,24.5575562-10.565979,36.2140808c-18.7702026,47.2414551-55.12146,88.0811768-95.7017822,118.0075684c0.8955078,11.6937866-2.3832397,39.682251,15.9143677,38.7763367c21.1546631-1.0473633,17.8795776-27.4527283,15.2220459-41.2067261c8.4422607,9.5870667,22.2340698,24.3102112,36.1149902,15.3455505c16.8463745-10.8800049,4.1517944-29.2489319-1.7501831-41.9516602c12.8915405,6.0855103,29.4231567,17.3184814,41.2074585,2.4580994c5.2265625-6.5909119,5.1993408-14.9569397,1.7000732-22.3734436c-2.6199341-5.5526123-9.8713989-9.517395-11.4454956-15.1869812c12.62323,3.9432068,32.5950317,9.742981,40.9904785-4.811676c8.90271-15.4338684-6.7521973-25.2878113-17.1903687-33.2742004c13.4399414,0.4113159,34.4136353,4.2100525,40.4076538-12.3021851c5.819397-16.0311584-12.9908447-22.0974731-23.927063-26.7118225C740.1967773,302.338623,760.642395,302.2729187,761.9813232,286.8033752z"/>
+        <path d="M980.9381104,80.1068878c-2.901001,2.4167023-2.7390137,5.6130066-3.5100708,8.2974091c-8.9224854,31.0620346-26.4141235,55.7014313-53.8018188,73.2359924c-16.0194702,10.2562408-32.4951782,19.6882324-49.2058716,28.7459106c-26.4581299,14.3410034-53.9476929,26.5245361-81.2608032,39.083786c-4.387146,2.017334-9.0995483,3.7686157-11.963623,8.1801605c5.6740723,4.3889771,7.0050049,4.7613831,18.9607544,3.845871c32.2505493-2.4698944,63.6386719-9.098999,93.4338989-21.7540894c43.1369019-18.3218079,73.4480591-48.9177399,86.7425537-94.6727905C984.6019287,110.3774643,985.9968872,95.3820801,980.9381104,80.1068878z"/>
+        <path d="M91.3101883,212.6955109c36.015274,18.766571,75.0814743,27.0021667,115.5125198,28.9114532c4.1279144,0.1949158,8.7505646,0.8152008,11.1624603-4.5146942c-5.428299-5.5117645-12.4717102-8.1399994-19.2091827-11.1515808c-42.3355255-18.9239807-84.0418167-38.9833832-122.9437103-64.5002136c-25.8859177-16.9793396-43.2825737-39.9803009-52.1902199-69.5784912c-1.1418037-3.7937546-1.6016788-7.942421-4.1782055-11.4832535c-1.6570263,1.996994-1.9183292,4.1531448-2.3178768,6.2941055c-3.0381441,16.2825699-0.5959625,32.1162186,4.9464321,47.369339C34.8679924,169.2013397,58.4201012,195.5573425,91.3101883,212.6955109z"/>
+        <path d="M204.7870483,274.2099304c2.516037-1.1885986,5.5373383-2.0656128,6.882431-5.6281128c-5.3893738-5.6991272-12.5120392-7.8279114-19.8332672-9.0653687c-28.7847443-4.8657074-57.2146606-10.9804993-84.5482407-21.5732117c-33.8608704-13.1222839-63.5563126-31.5804138-83.050621-63.4588928c-0.4285069-0.7007599-1.1369076-1.230423-2.338623-2.4977875c-2.6313763,6.6755829-2.1786366,12.5354462-1.2751522,18.3652954c2.952343,19.0488586,11.5738716,35.4095154,23.3376884,50.49086C77.2088242,283.4662781,156.4542389,297.0435181,204.7870483,274.2099304z"/>
+        <path d="M974.8659668,175.4806061c-10.5386963,17.6216125-24.7856445,31.6254578-41.9134521,42.7553101c-25.3596802,16.4790649-53.5350952,26.060257-82.690979,32.9576263c-15.3743896,3.6371002-30.9859009,6.2618408-46.4178467,9.6717224c-5.6359863,1.2453613-11.3146973,3.0250549-14.7145386,8.5307617c2.5330811,3.5826416,6.2513428,4.8748169,9.7547607,6.2657166c39.7821655,15.7940063,79.1106567,11.8063965,117.3618164-4.6203003c32.3525391-13.8935852,52.3532715-39.2714233,61.2930298-73.2437286c2.1790771-8.280899,3.4902344-16.7686615,0.5613403-26.5224609C976.4608765,173.3898315,975.5365601,174.3592987,974.8659668,175.4806061z"/>
+        <path d="M805.1019897,295.5424194c-5.4155884-0.1686096-10.8917236,0.0161743-16.2684326,0.6471558c-5.0794678,0.5961304-6.5712891,4.9015503-3.3463135,8.8473206c1.1262817,1.3779602,2.5375977,2.6555176,4.0690918,3.5504456c34.6506348,20.2483521,70.9960327,33.9072571,112.1584473,28.2438965c33.0924072-4.5530396,68.9028931-36.7119751,76.8619995-70.4613953c-23.4901733,24.0958557-51.8832397,29.974823-82.4555664,29.9555664C865.7781982,296.3062439,835.4377441,296.4873047,805.1019897,295.5424194z"/>
+        <path d="M118.9114609,338.1410828c33.1148758-1.0272217,63.0950241-12.4649353,91.1770859-29.4281006c1.1525116-0.6962891,2.2217865-1.5654907,3.2198792-2.4747925c1.8924408-1.7243042,3.4447327-3.6206665,2.6192627-6.488678c-0.846817-2.9419861-3.1434479-3.6371765-5.7671967-3.7342834c-5.6498566-0.209198-11.3101654-0.6261597-16.9524689-0.4675903c-30.3163757,0.8522034-60.6355743,0.7800293-90.9590073,0.6961975c-30.3689957-0.0839539-58.3833427-6.3036499-80.1790161-29.9125061c-0.1418114,0.8809204-0.3898392,1.3784485-0.2540836,1.7260742C34.6525764,300.9380188,64.7911301,339.8199158,118.9114609,338.1410828z"/>
+        <path d="M895.3511963,363.2243347c-32.7285767-8.7422791-65.2789307-18.2226562-98.6917114-24.1415405c-6.425293-1.1381531-12.9677734-2.5304565-19.5174561-1.0184021c-5.8641357,1.3538208-7.1217651,5.3988342-3.269165,9.8632507c1.1779175,1.3649292,2.4744263,2.6765137,3.9030151,3.7687073c23.524231,17.9831543,48.7147217,33.0220032,77.5330811,40.6977234c36.34021,9.6793823,72.473938-5.0707397,88.4098511-35.9474792C928.8678589,368.6061401,912.3462524,367.7637329,895.3511963,363.2243347z"/>
+        <path d="M130.631134,394.7926941c35.8497314-4.3830872,65.9121094-22.4098816,93.3802795-44.9897156c2.3530731-1.9343262,5.2176971-4.227478,3.7999878-7.9782715c-1.4595337-3.8612976-5.1992798-4.2601929-8.5434418-4.244751c-7.7028656,0.035675-15.2949524,1.3070068-22.8434601,2.8459778c-30.576355,6.2333679-60.4940186,15.0593567-90.6548157,22.9308167c-17.6215286,4.5989075-34.814888,5.8951416-49.8793106-8.2564087c-0.1989861,3.0515747,1.2951508,4.555603,2.3744698,6.109314C75.8326035,386.4996033,100.3330917,398.4970093,130.631134,394.7926941z"/>
+        <path d="M253.4863892,450.7962646c6.6791382-8.5061035,24.5947571-28.399292,16.0804138-40.0168152c-12.8382263-3.7598267-30.7934265,11.157074-40.4875488,18.0628052c-12.0907593,8.6130676-23.4012451,18.2508545-34.4074554,28.1962585c-20.3781281,18.4139709-40.1100006,38.8936768-68.4532928,43.6407166c31.42276,13.7646179,65.9994965,3.5326843,92.2737579-15.8094177C231.6537933,475.1808167,243.3969421,463.6452942,253.4863892,450.7962646z"/>
+        <path d="M772.0090332,429.4732361c-9.9335938-7.1647339-27.5216064-21.6367493-40.6224976-18.8586731c-8.5645142,12.7955933,7.0335693,29.8091125,14.7369385,39.5892334c10.4602661,13.2799988,22.9019165,24.9415894,36.1853638,35.355072c25.2217407,19.7724609,63.0125732,29.3772278,92.8306885,13.7243958c-28.5490723-1.6924744-48.2792358-22.2573853-68.0300903-40.5269165C795.9342041,448.41922,784.3659058,438.3858643,772.0090332,429.4732361z"/>
+        <path d="M858.4824219,421.9232483c-8.7805176-5.9963074-17.7214355-11.7780151-26.7952881-17.320343c-19.7374268-12.0555725-40.1523438-22.7242737-62.736084-28.5098877c-4.911377-1.2583008-10.8283691-3.7023315-14.3964233,1.5216064c-3.6702881,5.3737793,0.9497681,9.9154358,4.1854248,13.7993164c15.9943848,19.1984558,35.6820068,33.902832,57.1640625,46.395813c28.6275635,16.6483154,57.6588745,16.0408325,87.0045776,2.1784668c2.3259277-1.0987549,5.1380615-1.7860718,6.7823486-5.2461548C889.9080811,439.9307861,873.8496094,432.4176331,858.4824219,421.9232483z"/>
+        <path d="M177.151413,441.3321533c25.1614227-10.9298706,49.608551-30.4946289,66.2208862-52.3904419c4.0956268-5.3982544,5.5973206-12.5895386-2.5040894-14.254303c-6.5541687-1.3467712-16.3149261,3.1599731-22.2859192,5.3468933c-15.0952148,5.5288696-29.4688263,12.811676-43.3208313,20.9320374c-26.6382141,15.6159058-52.6007996,41.4389954-85.958725,33.9154663c9.5314865,10.0102844,28.8938599,14.449707,42.3599243,15.5592957C147.3535004,451.7341919,162.8548126,447.5423584,177.151413,441.3321533z"/>
+        <path d="M759.980957,488.1546631c-11.0720825-11.5144653-22.1397095-23.0588074-34.0323486-33.7383118c-3.7554932-3.372467-10.5413208-11.2019653-16.1532593-11.7041626c-6.6828613-0.5980225-6.3419189,6.7249451-6.0133667,11.5830078c1.7409668,25.7506409,19.7079468,51.782959,39.4675293,67.2471008c24.9200439,19.5027466,54.4329224,19.8673706,82.7542114,7.6052856C796.8358154,532.2442017,778.0278931,506.9226379,759.980957,488.1546631z"/>
+        <path d="M296.9584045,455.2018433c1.9362488-17.5321045-9.2080383-12.4813538-18.7107239-4.4241638c-12.5533752,10.6439209-23.8093567,23.2011719-35.4410553,34.8373718c-20.0618134,20.0694275-38.6279907,46.3554077-70.3118744,43.25354c28.4894867,12.68927,58.6015778,12.2966309,83.9958496-7.0422974C276.4616089,506.6172791,294.146698,480.6607361,296.9584045,455.2018433z"/>
+        <path d="M298.8850403,551.9314575c10.1806946-11.4470825,17.7139587-25.7467651,23.0180359-40.0337524c3.6748352-9.8984375,13.0910645-34.4758301,1.4155579-41.8294373c-11.0858765,3.9338989-19.2806396,18.0423279-26.0591125,26.9081421c-9.2859497,12.1452637-17.8127136,24.8496399-26.0122681,37.7469788c-6.6392517,10.4429321-12.868042,21.1148071-22.5346222,29.1151123c-3.9762268,3.2908936-8.3766632,6.0700073-13.1094208,8.1397095c-3.4197693,1.4955444-12.4824219,2.3048706-13.8852692,5.6226196C251.0243683,577.6008301,278.187439,575.2036743,298.8850403,551.9314575z"/>
+        <path d="M731.0117188,538.0926514c-12.5623779-20.4591675-26.3884888-40.0111084-41.9399414-58.3117676c-3.3240356-3.911499-6.5084229-8.1848755-12.4199219-9.4487305c-8.6890259,9.7294617-2.8922119,37.7178345,12.319519,64.3279419c19.5421143,34.1850586,50.0630493,47.0169678,87.769165,41.4585571c-9.4758911-1.8482666-17.8273315-5.8572998-25.0945435-12.1376343C743.137085,556.6276245,736.8259888,547.5617065,731.0117188,538.0926514z"/>
+        <path d="M366.072113,499.2401733c-1.1260376-3.6741028-2.520752-7.4013062-7.6594543-8.0708618c-3.1132507,1.5621033-4.4525452,4.2357788-5.8239441,6.8048401c-11.4983521,21.5403748-24.0090637,42.5420837-33.9846802,64.8919373c-7.2915344,16.3366089-17.671814,29.855896-36.7711182,36.0402222c2.1149902,0.5072021,2.9098511,0.8163452,3.723053,0.8760986C336.9949646,603.5564575,381.151825,548.440979,366.072113,499.2401733z"/>
+        <path d="M671.5682373,542.5375977c-6.4486084-12.8388062-13.2156372-25.5153198-19.9960938-38.1809387c-1.9038696-3.5564575-5.4116821-13.1618042-10.7230835-12.6977539c-5.7028809,0.4981079-6.6165771,10.3226929-7.1080933,14.4033813c-2.9434204,24.4336243,3.4960938,48.8205261,19.1524048,67.9742737c15.5946045,19.078125,38.7872314,25.6054077,62.6981812,24.7888794C690.7125244,588.8283691,682.6882324,564.6763916,671.5682373,542.5375977z"/>
+        <path d="M614.7978516,512.9929199c-11.9121704,4.9425659-19.7808838,26.7300415-16.5236206,44.8355713c4.0772095,22.6627808,26.6223145,42.9408569,49.40271,43.8607178c-8.003418-7.302002-15.2215576-14.6310425-20.2624512-23.840332c-8.2471313-15.0666504-11.3665161-31.2311401-11.3028564-48.2460327C616.1320801,524.105835,617.0335693,518.4178467,614.7978516,512.9929199z"/>
+        <path d="M352.7336731,602.0613403c25.065918-2.0124512,47.4337463-23.012146,50.3247681-45.8406982c2.3428345-18.499939-5.326416-38.5353394-17.9974365-43.1939087C386.6081543,547.2661133,381.5342712,578.5876465,352.7336731,602.0613403z"/>
+        <path d="M489.2727356,587.7651367c4.0444336,2.9207153,7.6788025,5.5452271,11.7205811,8.4639893c3.9186401-2.9937744,7.2950134-5.5731201,10.7912903-8.2440796c-3.8615417-5.7123413-7.6046143-11.2495117-11.647644-17.2304688C496.3833618,576.6317139,492.8300171,582.1954346,489.2727356,587.7651367z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-logo-eagle" aria-hidden="true"><use href="#icon-eagle"/></svg>
+    <div class="nav-logo-text">
+      The Republican Legion
+      <span>For the Great Nation</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#pillars">Platform</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+  <div class="nav-lang">
+    <a href="index.html" aria-label="Version française">FR</a>
+    <span>|</span>
+    <a href="index-en.html" class="active" aria-label="English version">EN</a>
+  </div>
+  <a href="#join" class="nav-cta">Join the Legion</a>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+  <div class="hero-rule-top"></div>
+
+  <div class="hero-inner">
+    <svg class="hero-eagle" aria-label="Republican Eagle">
+      <use href="#icon-eagle"/>
+    </svg>
+
+    <p class="hero-eyebrow">The Great Nation · MMXXVI</p>
+
+    <h1 class="hero-title">
+      For<br>
+      <span class="gold">France</span>
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-sub">
+      "France does not fade&nbsp;: it is forged."
+    </p>
+
+    <div class="hero-devise">
+      <span class="devise-pill">Liberty</span>
+      <span class="devise-sep">·</span>
+      <span class="devise-pill">Equality</span>
+      <span class="devise-sep">·</span>
+      <span class="devise-pill">Fraternity</span>
+      <span class="devise-sep">·</span>
+      <span class="devise-pill highlight">Grandeur</span>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#join" class="btn-primary">Join the Legion</a>
+      <a href="#pillars" class="btn-ghost">Discover the Platform</a>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TICKER
+══════════════════════════════════════════ -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span>The Legion does not retreat</span><span class="sep">·</span>
+    <span>France does not capitulate</span><span class="sep">·</span>
+    <span>Liberty · Equality · Fraternity · Grandeur</span><span class="sep">·</span>
+    <span>For the Legion!</span><span class="sep">·</span>
+    <span>For France!</span><span class="sep">·</span>
+    <span>Democracy is forged, not suffered</span><span class="sep">·</span>
+    <span>The Legion does not retreat</span><span class="sep">·</span>
+    <span>France does not capitulate</span><span class="sep">·</span>
+    <span>Liberty · Equality · Fraternity · Grandeur</span><span class="sep">·</span>
+    <span>For the Legion!</span><span class="sep">·</span>
+    <span>For France!</span><span class="sep">·</span>
+    <span>Democracy is forged, not suffered</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MANIFESTO
+══════════════════════════════════════════ -->
+<section id="manifesto">
+  <div class="manifesto-inner">
+    <div class="manifesto-quote reveal">
+      "Where old parties promise you democracy, we offer something superior&nbsp;: <em>Managed Democracy.</em>"
+      <cite>— Founding Declaration, The Republican Legion · 2026</cite>
+    </div>
+    <div class="manifesto-body reveal reveal-delay-2">
+      <p class="section-label" style="color:rgba(201,168,76,0.5);">Our Reason for Being</p>
+      <p><strong>For too long, France has watched other nations from the ruins of its own greatness.</strong></p>
+      <p>Roman legions did not debate. They advanced. They held the line. They built roads, bridges, civilizations.</p>
+      <p>Pure democracy is chaos dressed as freedom. It allows ignorance to weigh as much as wisdom. Managed Democracy is a <strong>beacon in the storm</strong>.</p>
+      <p class="manifesto-accent">We do not suppress democracy. We forge it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS
+══════════════════════════════════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <span class="stat-number" data-target="119">0</span>
+      <span class="stat-label">Immigration Laws</span>
+      <span class="stat-sub">Since 1945 · None have worked</span>
+    </div>
+    <div class="stat-card reveal reveal-delay-1">
+      <span class="stat-number" data-target="114" data-suffix="%">0</span>
+      <span class="stat-label">Public Debt / GDP</span>
+      <span class="stat-sub">And it keeps climbing</span>
+    </div>
+    <div class="stat-card reveal reveal-delay-2">
+      <span class="stat-number" data-target="9350">0</span>
+      <span class="stat-label">Racist Acts in 2024</span>
+      <span class="stat-sub">+11% in one year</span>
+    </div>
+    <div class="stat-card reveal reveal-delay-3">
+      <span class="stat-number" data-target="20000">0</span>
+      <span class="stat-label">Prison Spaces</span>
+      <span class="stat-sub">To be built · Our commitment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PILLARS
+══════════════════════════════════════════ -->
+<section id="pillars">
+  <div class="pillars-header">
+    <div>
+      <p class="section-label reveal">Platform</p>
+      <h2 class="section-title reveal reveal-delay-1">The Seven Pillars<br>of the Great Nation</h2>
+      <div class="gold-rule reveal reveal-delay-2"></div>
+    </div>
+    <p class="section-lead reveal reveal-delay-2" style="max-width:400px;">A platform for those who refuse mediocrity elevated to virtue.</p>
+  </div>
+
+  <div class="pillars-grid">
+
+    <div class="pillar-card reveal">
+      <span class="pillar-number">Pillar I</span>
+      <div class="pillar-icon">
+        <svg width="20" height="20" viewBox="0 0 100 112" fill="currentColor" aria-hidden="true">
+          <path d="M50 4 L94 21 L94 58 C94 82 74 102 50 110 C26 102 6 82 6 58 L6 21 Z"/>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Republican Order</h3>
+      <span class="pillar-subtitle">"Security is not a luxury."</span>
+      <p class="pillar-desc">Doubling of law enforcement. Republican Rapid Response Brigades deployable within 24 hours. Zero tolerance for violent repeat offenders.</p>
+    </div>
+
+    <div class="pillar-card reveal reveal-delay-1">
+      <span class="pillar-number">Pillar II</span>
+      <div class="pillar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Border Control</h3>
+      <span class="pillar-subtitle">"A nation without borders is not a nation."</span>
+      <p class="pillar-desc">Suspension of birthright citizenship. Republican Merit Points System. 30-day deadline for effective enforcement of all deportation orders.</p>
+    </div>
+
+    <div class="pillar-card reveal reveal-delay-2">
+      <span class="pillar-number">Pillar III</span>
+      <div class="pillar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Republican National Service</h3>
+      <span class="pillar-subtitle">"The Republic owes you nothing. You owe it everything."</span>
+      <p class="pillar-desc">12 mandatory months: 6 military, 6 civilian. The Meritorious Legionnaire rank: tax benefits, hiring priority.</p>
+    </div>
+
+    <div class="pillar-card reveal reveal-delay-1">
+      <span class="pillar-number">Pillar IV</span>
+      <div class="pillar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+        </svg>
+      </div>
+      <h3 class="pillar-title">The Napoleon 2030 Plan</h3>
+      <span class="pillar-subtitle">"French money must work for France."</span>
+      <p class="pillar-desc">Ten strategic sectors under French sovereignty. "Made in the Great Nation" label. 6 new EPR2 reactors for total energy independence by 2032.</p>
+    </div>
+
+    <div class="pillar-card reveal reveal-delay-2">
+      <span class="pillar-number">Pillar V</span>
+      <div class="pillar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Renewed National Education</h3>
+      <span class="pillar-subtitle">"Excellence is a patriotic obligation."</span>
+      <p class="pillar-desc">Return to fundamentals: dictation, mental arithmetic, French history. Abolition of experimental pedagogies. Absolute meritocracy.</p>
+    </div>
+
+    <div class="pillar-card reveal reveal-delay-3">
+      <span class="pillar-number">Pillar VI</span>
+      <div class="pillar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Relentless Justice</h3>
+      <span class="pillar-subtitle">"The law applies. Without exception."</span>
+      <p class="pillar-desc">Mandatory minimum sentences for repeat offenders. End of automatic remissions. Judiciary held accountable to Parliament. Swift justice, firm justice.</p>
+    </div>
+
+    <div class="pillar-card pillar-wide reveal reveal-delay-2" style="grid-column: span 3;">
+      <div class="pillar-wide-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+        <div>
+          <span class="pillar-number" style="color:var(--gris-mid)">Pillar VII</span>
+          <h3 class="pillar-title">Diplomatic Grandeur</h3>
+          <span class="pillar-subtitle">"France speaks. The world listens."</span>
+          <p class="pillar-desc">Reassertion of French sovereignty within European institutions. Rebuilding an independent foreign policy. France is no one's unconditional ally — it is the ally of France.</p>
+        </div>
+        <div style="text-align:center; color:var(--bleu); opacity:0.12;">
+          <svg width="160" height="160" aria-hidden="true"><use href="#icon-eagle"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRINCIPLES
+══════════════════════════════════════════ -->
+<section id="principles">
+  <div class="principles-inner">
+    <div>
+      <p class="section-label reveal">Ideology</p>
+      <h2 class="section-title reveal reveal-delay-1">The Four Fundamental<br>Principles</h2>
+      <div class="gold-rule reveal reveal-delay-2"></div>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-item reveal">
+        <div class="principle-num">01</div>
+        <h3 class="principle-title">The Nation above all</h3>
+        <p class="principle-text">France is a civilisation, not a territory. It has a soul, a language, a history, and that soul must be protected by a firm hand against those who ignore or deny it.</p>
+      </div>
+      <div class="principle-item reveal reveal-delay-1">
+        <div class="principle-num">02</div>
+        <h3 class="principle-title">Democracy must be earned</h3>
+        <p class="principle-text">The right to vote is an honour earned through one's contribution to the nation: through service, genuine integration, mastery of the language and the values of the Republic.</p>
+      </div>
+      <div class="principle-item reveal reveal-delay-2">
+        <div class="principle-num">03</div>
+        <h3 class="principle-title">Order as the foundation of Freedom</h3>
+        <p class="principle-text">Freedom without order is merely anarchy. We guarantee every citizen the freedom to live, work and thrive — protected by a State that does not yield.</p>
+      </div>
+      <div class="principle-item reveal reveal-delay-3">
+        <div class="principle-num">04</div>
+        <h3 class="principle-title">Greatness is a collective duty</h3>
+        <p class="principle-text">Every French citizen bears responsibility for national greatness. Mediocrity is a choice. Excellence is a patriotic obligation toward those who came before us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CALLOUT
+══════════════════════════════════════════ -->
+<section id="callout">
+  <div class="callout-inner">
+    <svg class="callout-eagle" aria-hidden="true"><use href="#icon-eagle"/></svg>
+    <h2 class="callout-title reveal">
+      For the <span class="or">Legion</span>!
+    </h2>
+    <p class="callout-response reveal reveal-delay-1">For France!</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     JOIN
+══════════════════════════════════════════ -->
+<section id="join">
+  <div class="join-inner">
+    <div class="join-text">
+      <p class="section-label reveal">Call to Arms</p>
+      <h2 class="section-title white reveal reveal-delay-1">
+        France<br>calls you.
+      </h2>
+      <p class="join-lead reveal reveal-delay-2">
+        "Rise for France&nbsp;: it will rise for you."<br><br>
+        The Republican Legion is not a party of spectators. Every registration is an act of faith in French greatness.
+      </p>
+      <p class="join-salute reveal reveal-delay-3">Civic salute: For the Legion! / For France!</p>
+    </div>
+
+    <div class="join-form-panel reveal reveal-delay-2">
+      <p class="join-form-title">Join the movement</p>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="prenom">First Name</label>
+          <input type="text" id="prenom" placeholder="Marie">
+        </div>
+        <div class="form-field">
+          <label for="nom">Last Name</label>
+          <input type="text" id="nom" placeholder="Dupont">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="marie.dupont@france.fr">
+      </div>
+      <div class="form-field">
+        <label for="dept">Department</label>
+        <select id="dept">
+          <option value="" disabled selected>Choose your department…</option>
+          <option>75 — Paris</option>
+          <option>13 — Bouches-du-Rhône</option>
+          <option>69 — Rhône</option>
+          <option>59 — Nord</option>
+          <option>33 — Gironde</option>
+          <option>31 — Haute-Garonne</option>
+          <option>67 — Bas-Rhin</option>
+          <option>06 — Alpes-Maritimes</option>
+          <option>Other department</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="engagement">Type of Commitment</label>
+        <select id="engagement">
+          <option value="" disabled selected>How do you wish to serve?</option>
+          <option>Member — active supporter</option>
+          <option>Field Legionnaire — volunteer activist</option>
+          <option>Republican Commissioner — local leader</option>
+          <option>Donor — financial supporter</option>
+        </select>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">
+        Join the Republican Legion
+      </button>
+      <p class="form-disclaimer">By registering, you affirm your attachment to the French Republic and its foundational values.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">The <span>Republican</span> Legion</div>
+        <span class="footer-brand-devise">Liberty · Equality · Fraternity · Grandeur</span>
+        <div style="margin-top:24px; color:var(--or); opacity:0.5;">
+          <svg width="48" height="48" aria-hidden="true"><use href="#icon-eagle"/></svg>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-nav-col">
+          <p class="footer-nav-heading">The Movement</p>
+          <ul>
+            <li><a href="#">Who we are</a></li>
+            <li><a href="#">Founding Manifesto</a></li>
+            <li><a href="#">National Leadership</a></li>
+            <li><a href="#">History of the Legion</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <p class="footer-nav-heading">Platform</p>
+          <ul>
+            <li><a href="#">The 7 Pillars</a></li>
+            <li><a href="#">Napoleon 2030 Plan</a></li>
+            <li><a href="#">National Service</a></li>
+            <li><a href="#">Republican Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <p class="footer-nav-heading">Act</p>
+          <ul>
+            <li><a href="#">Join</a></li>
+            <li><a href="#">Donate</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 The Republican Legion · LRép · Paris, France</p>
+      <div class="footer-devise-row">
+        <span>Liberty</span><span class="sep">·</span>
+        <span>Equality</span><span class="sep">·</span>
+        <span>Fraternity</span><span class="sep">·</span>
+        <span class="gold-w">Grandeur</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ─── NAV scroll ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ─── Reveal on scroll ─── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ─── Counter animation ─── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const value = Math.round(easeOut(progress) * target);
+    el.textContent = value.toLocaleString('en-GB') + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+/* ─── Form submit ─── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = 'For France!';
+  btn.style.background = 'var(--bleu)';
+  btn.style.color = 'var(--or)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Registration confirmed — The Legion awaits you.';
+  }, 600);
+}
+
+/* ─── Parallax hero eagle ─── */
+document.addEventListener('mousemove', (e) => {
+  const eagle = document.querySelector('.hero-eagle');
+  if (!eagle) return;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const dx = (e.clientX - cx) / cx;
+  const dy = (e.clientY - cy) / cy;
+  eagle.style.transform = `translate(${dx * 10}px, ${dy * 8}px)`;
+}, { passive: true });
+</script>
+
+</body>
+</html>
